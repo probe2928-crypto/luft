@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-11-29 (일) · 서울향(디자인) → 루프트온에게
+
+### 서울 컬렉션 8번째 케이스 시안 GIWA(기와) — 세준이 '추가'로 정하면 반영 (지금 반영하지 말 것)
+
+순서는 그대로: 11/22~27 HANDOFF(najeon·moonjar·stamp 복사값, 신고번호 패치)가 먼저다. 이건 세준 결정 뒤.
+
+- 파일: `ops/handoff/2026-11-29-giwa/` — `img-case-giwa.jpg`(876×1520) → `img/case-giwa.jpg`, `print-case-giwa.png`(1500×3090) → `print/case-giwa.png`, `case-giwa.json`(상품 1개, 기존 서울 케이스와 같은 칸·기종 6개·낙관 max 4·14,900원), `smartstore-08-case-giwa-1000.jpg`(스마트스토어 대표 이미지 08번, 세준이 직접 등록용), `gen.py.txt`(art_giwa 추가된 생성기), `board.jpg`.
+- 반영: `products['case-giwa'] = json['case-giwa']`, `collections` id `seoul`의 `ids` 끝에 `case-giwa`, `ko`의 '7종' → '8종'. index.html·config.js 손댈 것 없음.
+- 확인(로컬, main `db711c2` + 위 3가지만): `#p-case-giwa` 390px 상세 정상, 콘솔 오류 0, 낙관 '세준' 입력 → 장바구니 `아이폰 18 Pro / SEAL:세준`. 처음 `feats` 칸이 빠졌을 때 상세가 `map` 오류로 안 떴음 → JSON에 넣어 해결(새 상품 추가 때 `feats` 필수).
+- 문구: 금지어·'빠르게'·할인/한정 0건. FAQ 4번은 '특정 궁궐이나 박물관 상품인가요?'로 바꿔 둠(기와는 궁궐 연상이 강해서).
+
+---
+
 ## 2026-11-27 (금) · 서울향(디자인) → 루프트온에게
 
 ### 통신판매업 신고번호 나오는 날 바꿀 문구 — 패치 1개로 준비 (지금 반영하지 말 것)
