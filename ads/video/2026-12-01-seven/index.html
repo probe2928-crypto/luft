@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- LUFT 서울 컬렉션 「일곱 개의 한국」 9:16 15.5s — 연출아 2026-12-01. 화면 = img/v2 실제 상품 사진(손·측면·라인업) -->
+<html lang="ko" data-resolution="1080x1920">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"PlexL";src:url("assets/fonts/ibm-plex-sans-kr-latin-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"PlexL";src:url("assets/fonts/ibm-plex-sans-kr-latin-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"PlexK";src:url("assets/fonts/ibm-plex-sans-kr-korean-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"PlexK";src:url("assets/fonts/ibm-plex-sans-kr-korean-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"PlexMono";src:url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500}
+:root{
+  --pe:#F0CCB6; --peach:#F1C7A6; --black:#141210; --ink2:rgba(20,18,16,.62); --cream:#FBF4EA; --seal:#D7524A;
+  --f-body:"PlexL","PlexK",sans-serif; --f-mono:"PlexMono","PlexK",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--pe)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--f-body);color:var(--black);background:var(--pe)}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.mono{font-family:var(--f-mono);font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.mask{display:block;overflow:hidden;padding:.04em .02em .14em}
+.mask > span{display:inline-block}
+.copy{position:absolute;left:64px;top:240px;width:960px;word-break:keep-all;z-index:25}
+.copy .a{font-size:70px;font-weight:700;letter-spacing:-.03em;line-height:1.12}
+.copy .b{font-size:150px;font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.copy .c{font-size:120px;font-weight:700;letter-spacing:-.045em;line-height:1.04}
+.copy .m{font-size:30px;margin-top:20px;color:var(--black)}
+#grain{z-index:60;opacity:.05;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 작은 워드마크 (0초부터 엔드 전까지) */
+#mini{z-index:50}
+#mini .w{position:absolute;left:64px;top:170px;display:flex;align-items:center;gap:12px;color:var(--black)}
+#mini svg{width:40px;height:34px;display:block}
+#mini b{font-family:"Archivo";font-weight:900;font-stretch:62%;font-size:46px;line-height:1;letter-spacing:.01em}
+
+/* 손 장면 */
+#hand{z-index:10;background:linear-gradient(90deg,rgb(254,223,203),rgb(246,210,186) 50%,rgb(241,199,175))}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#cam .hl{position:absolute;left:0;top:0;width:1080px;height:1970px}
+#cam .hl > img.ph{position:absolute;left:0;top:50px;width:1080px;height:1920px;display:block}
+#cam .hl > img.sl{position:absolute;display:block}
+#ink{position:absolute;left:298.15px;top:1487.8px;width:484.1px;height:129.1px;opacity:0}
+#jw{opacity:0;transform-origin:50% 50%}
+#scan{position:absolute;left:262px;width:556px;height:2px;top:0;opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.96) 6%,rgba(255,255,255,.96) 94%,rgba(255,255,255,0));
+  box-shadow:0 1px 5px rgba(20,18,16,.22)}
+#counter{position:absolute;left:64px;top:546px;font-size:28px;color:var(--black);z-index:6}
+#counter i{font-style:normal;color:var(--ink2)}
+
+
+/* 7종 그리드 */
+#grid{z-index:22;background:var(--pe)}
+.tile{position:absolute;width:220px;height:455px}
+.tile img{position:absolute;left:0;top:0;width:220px;height:455px;display:block}
+.tile i{position:absolute;left:0;top:0;width:220px;height:455px;border-radius:27px;box-shadow:0 16px 26px rgba(80,40,20,.20)}
+.tile b{position:absolute;left:-10px;width:240px;top:470px;text-align:center;font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--black)}
+
+/* 엔드 */
+#end{z-index:30;background:linear-gradient(90deg,rgb(251,222,205) 0%,rgb(248,219,202) 16%,rgb(239,203,181) 50%,rgb(231,188,162) 84%,rgb(227,182,155) 100%)}
+#ewm{position:absolute;left:0;top:150px;width:1080px;display:flex;justify-content:center;align-items:flex-end;gap:20px;color:var(--black)}
+#ewm svg{width:100px;height:84px;display:block;margin-bottom:10px}
+#ewm b{font-family:"Archivo";font-weight:900;font-stretch:62%;font-size:156px;line-height:.82;letter-spacing:0}
+#ewm .mask{padding:.08em 0 0}
+#ehead{position:absolute;left:0;top:304px;width:1080px;text-align:center;font-size:58px;font-weight:700;letter-spacing:-.035em;line-height:1.16;word-break:keep-all}
+#ephoto{position:absolute;left:80px;top:420px;width:920px;height:920px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+#ephoto .eh{position:absolute;left:0;top:0;width:920px;height:920px}
+#ephoto img.ph{position:absolute;left:0;top:0;width:920px;height:920px;display:block}
+#epz{position:absolute;left:0;top:0;width:920px;height:920px;transform-origin:50% 45%}
+#ephoto img.sl{position:absolute;display:block}
+#escan{position:absolute;left:286px;width:348px;height:2px;top:0;opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.96) 8%,rgba(255,255,255,.96) 92%,rgba(255,255,255,0));box-shadow:0 1px 4px rgba(20,18,16,.22)}
+#chips{position:absolute;left:0;top:1330px;width:1080px;display:flex;justify-content:center;gap:12px}
+#chips span{display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:30px;border:2px solid var(--black);font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--black)}
+#eseal{position:absolute;left:806px;top:150px;width:76px;height:76px;opacity:0;transform-origin:50% 50%}
+#cta{position:absolute;left:0;top:1412px;width:1080px;display:flex;justify-content:center}
+#cta u{display:flex;align-items:center;gap:22px;text-decoration:none;background:var(--black);color:var(--cream);border-radius:60px;padding:0 18px 0 46px;height:84px;font-size:38px;font-weight:700;letter-spacing:-.02em}
+#cta u i{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:var(--peach);color:var(--black);font-style:normal;font-size:30px}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:2px;opacity:0;background:rgba(255,255,255,.96);box-shadow:0 1px 6px rgba(20,18,16,.25);z-index:40}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="sun" viewBox="0 0 36 30"><path d="M5 15a13 13 0 0 1 26 0" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M1 17h34M9 22h18M14 27h8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-motion-blur="off">
+
+  <!-- 손 장면: 같은 손 템플릿 사진 7장 (img/v2/*-hand.jpg, 케이스 영역만 다름). 낙관 매크로는 실제 인쇄 파일 잉크(print/case-moonjar.png) -->
+  <div id="hand" class="clip full" data-start="0" data-duration="7.0" data-track-index="0" data-track-kind="graphics">
+    <div id="cam">
+      <div class="hl" id="L0"><img class="ph" src="assets/img/h-ilwol.jpg" alt=""></div>
+      <div class="hl" id="L1"><img class="ph" src="assets/img/h-najeon.jpg" alt=""></div>
+      <div class="hl" id="L2"><img class="ph" src="assets/img/h-celadon.jpg" alt=""></div>
+      <div class="hl" id="L3"><img class="ph" src="assets/img/h-peony.jpg" alt=""></div>
+      <div class="hl" id="L4"><img class="ph" src="assets/img/h-dancheong.jpg" alt=""></div>
+      <div class="hl" id="L5"><img class="ph" src="assets/img/h-bojagi.jpg" alt=""></div>
+      <div class="hl" id="L6"><img class="ph" src="assets/img/h2-moonjar.jpg" alt="">
+        <img id="ink" src="assets/img/ink-moonjar.png" alt="">
+        <img class="sl" id="sw" src="assets/img/seal-seoul.png" alt="" style="left:678px;top:1532px;width:53.3px;height:53.3px;opacity:0">
+        <img class="sl" id="jw" src="assets/img/seal-jiwoo.png" alt="" style="left:678px;top:1532px;width:53.3px;height:53.3px">
+      </div>
+      <div class="hl" id="L7"><img class="ph" src="assets/img/h-celadon.jpg" alt="">
+        <img class="sl" src="assets/img/seal-jiwoo.png" alt="" style="left:682px;top:1531px;width:56px;height:56px"></div>
+      <div class="hl" id="L8"><img class="ph" src="assets/img/h-ilwol.jpg" alt="">
+        <img class="sl" src="assets/img/seal-jiwoo.png" alt="" style="left:681.5px;top:680.5px;width:65px;height:65px"></div>
+      <div id="scan"></div>
+    </div>
+    <div id="counter" class="mono"><b id="cn">01</b> <i>/ 07</i>&nbsp;&nbsp;<b id="cname">ILWOL</b></div>
+  </div>
+
+  <div id="cpHook" class="clip copy" data-start="0" data-duration="2.5" data-track-index="1" data-track-kind="graphics">
+    <div class="mask"><span class="a">폰 뒤에 들고 다니는</span></div>
+    <div class="mask"><span class="b">한국.</span></div>
+  </div>
+  <div id="cpSeal" class="clip copy" data-start="2.45" data-duration="1.78" data-track-index="2" data-track-kind="graphics">
+    <div class="mask"><span class="a" id="s1">그리고 낙관엔,</span></div>
+    <div class="mask"><span class="b" id="s2">내 이름.</span></div>
+    <div class="mask"><span class="m mono" id="s3">한글·영문 1~4자</span></div>
+  </div>
+  <div id="cpMade" class="clip copy" data-start="4.28" data-duration="1.34" data-track-index="3" data-track-kind="graphics">
+    <div class="mask"><span class="a">이름 넣어,</span></div>
+    <div class="mask"><span class="c" style="font-size:104px">국내에서 한 개씩</span></div>
+    <div class="mask"><span class="m mono">결제 후 보통 2–4 영업일</span></div>
+  </div>
+  <div id="cpPrint" class="clip copy" data-start="5.62" data-duration="1.3" data-track-index="4" data-track-kind="graphics">
+    <div class="mask"><span class="a">바탕까지,</span></div>
+    <div class="mask"><span class="c" style="font-size:104px">UV 풀컬러 인쇄</span></div>
+    <div class="mask"><span class="m mono">슬림 하드 케이스</span></div>
+  </div>
+
+  <!-- 7종 그리드: img/v2/*-front.jpg 정면 사진에서 케이스만 -->
+  <div id="grid" class="clip full" data-start="6.9" data-duration="2.6" data-track-index="5" data-track-kind="graphics">
+    <div class="tile" id="T0" style="left:50px;top:465px"><i></i><img src="assets/img/tile-ilwol.png" alt=""><b>일월오봉</b></div>
+    <div class="tile" id="T1" style="left:303px;top:465px"><i></i><img src="assets/img/tile-moonjar.png" alt=""><b>달항아리</b></div>
+    <div class="tile" id="T2" style="left:556px;top:465px"><i></i><img src="assets/img/tile-celadon.png" alt=""><b>청자</b></div>
+    <div class="tile" id="T3" style="left:809px;top:465px"><i></i><img src="assets/img/tile-najeon.png" alt=""><b>나전</b></div>
+    <div class="tile" id="T4" style="left:176px;top:975px"><i></i><img src="assets/img/tile-peony.png" alt=""><b>모란</b></div>
+    <div class="tile" id="T5" style="left:429px;top:975px"><i></i><img src="assets/img/tile-bojagi.png" alt=""><b>조각보</b></div>
+    <div class="tile" id="T6" style="left:682px;top:975px"><i></i><img src="assets/img/tile-dancheong.png" alt=""><b>단청</b></div>
+  </div>
+  <div id="cpGrid" class="clip copy" data-start="6.9" data-duration="2.5" data-track-index="6" data-track-kind="graphics">
+    <div class="mask"><span class="c" style="font-size:104px">일곱 개의 한국.</span></div>
+  </div>
+
+  <div id="mini" class="clip full" data-start="0" data-duration="9.45" data-track-index="7" data-track-kind="graphics">
+    <div class="w"><svg><use href="#sun"/></svg><b>LUFT</b></div>
+  </div>
+
+  <!-- 엔드 -->
+  <div id="end" class="clip full" data-start="9.4" data-duration="5.6" data-track-index="8" data-track-kind="graphics">
+    <div id="ewm"><div class="mask"><span id="ewsun"><svg><use href="#sun"/></svg></span></div><div class="mask"><b id="ewt">LUFT</b></div></div>
+    <div id="ehead"><div class="mask"><span>어떤 한국을</span></div><div class="mask"><span>들고 다닐래요?</span></div></div>
+    <div id="ephoto"><div id="epz">
+      <div class="eh" id="E0"><img class="ph" src="assets/img/e-peony.jpg" alt=""></div>
+      <div class="eh" id="E1"><img class="ph" src="assets/img/e-bojagi.jpg" alt=""></div>
+      <div class="eh" id="E2"><img class="ph" src="assets/img/e-moonjar.jpg" alt="">
+        <img class="sl" src="assets/img/seal-jiwoo.png" alt="" style="left:544.6px;top:651.4px;width:32.7px;height:32.7px"></div>
+      <div id="escan"></div>
+    </div></div>
+    <img id="eseal" src="assets/img/seal-jiwoo.png" alt="">
+    <div id="chips"><span>7가지 디자인</span><span>이름 낙관</span><span>전 상품 무료배송</span></div>
+    <div id="cta"><u>내 한국 고르기 <i>→</i></u></div>
+  </div>
+  <div id="wipeh" class="clip full" data-start="9.35" data-duration="0.45" data-track-index="9" data-track-kind="graphics"><div id="wipe"></div></div>
+
+  <div id="grain" class="clip full" data-start="0" data-duration="15" data-track-index="10"></div>
+  <audio id="mix" src="assets/audio/seven-mix.wav" data-start="0" data-duration="15" data-track-index="11" data-volume="1"></audio>
+</div>
+
+<script>
+(function(){
+const NAMES=["ILWOL","NAJEON","CELADON","PEONY","DANCHEONG","BOJAGI","MOON"];
+/* 스캔 교체 일정: [레이어, 시작, 길이, 카운터 번호] */
+const SW=[[1,.40,.18,2],[2,.85,.18,3],[3,1.25,.18,4],[4,1.60,.18,5],[5,1.90,.18,6],[6,2.15,.18,7],[7,4.42,.22,null],[8,5.72,.22,null]];
+const Y0=600, Y1=1690;
+const ES=[[1,10.55,.22],[2,11.35,.22]];
+const EY0=74, EY1=744;
+const WS=9.4, WD=.25;
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const cl=x=>Math.max(0,Math.min(1,x));
+function renderAt(t){
+  let scanY=null, cnt=1;
+  SW.forEach(([li,ts,d,n])=>{
+    const p=ease(cl((t-ts)/d)), el=document.getElementById('L'+li);
+    const y=Y0+(Y1-Y0)*p;
+    el.style.clipPath= p>=1?'none':'inset(0px 0px '+(1970-y).toFixed(1)+'px 0px)';
+    el.style.opacity= t<ts?0:1;
+    if(t>=ts && t<ts+d) scanY=y;
+    if(n && t>=ts+d*.5) cnt=n;
+  });
+  const sc=document.getElementById('scan');
+  if(scanY!==null){ sc.style.opacity=1; sc.style.top=(scanY-1).toFixed(1)+'px'; } else sc.style.opacity=0;
+  document.getElementById('cn').textContent=String(cnt).padStart(2,'0');
+  document.getElementById('cname').textContent=NAMES[cnt-1];
+  let ey=null;
+  ES.forEach(([li,ts,d])=>{
+    const p=ease(cl((t-ts)/d)), el=document.getElementById('E'+li);
+    const y=EY0+(EY1-EY0)*p;
+    el.style.clipPath= p>=1?'none':'inset(0px 0px '+(920-y).toFixed(1)+'px 0px)';
+    el.style.opacity= t<ts?0:1;
+    if(t>=ts && t<ts+d) ey=y;
+  });
+  const es=document.getElementById('escan');
+  if(ey!==null){ es.style.opacity=1; es.style.top=(ey-1).toFixed(1)+'px'; } else es.style.opacity=0;
+  const wp=ease(cl((t-WS)/WD)), end=document.getElementById('end'), w=document.getElementById('wipe');
+  end.style.clipPath= wp>=1?'none':'inset(0px 0px '+(1920-1920*wp).toFixed(1)+'px 0px)';
+  if(t>=WS && t<WS+WD){ w.style.opacity=1; w.style.top=(1920*wp-1).toFixed(1)+'px'; } else w.style.opacity=0;
+}
+
+const tl=gsap.timeline({paused:true});
+/* 카메라: 낙관 푸시 2.0배 — 낙관 화면 (860,1220) */
+tl.fromTo("#cam",{scale:1,x:0,y:0},{scale:1.025,x:-13,y:-20,duration:2.4,ease:"none"},0);
+tl.to("#cam",{scale:2,x:-550,y:-1902,duration:.75,ease:"power2.inOut"},2.45);
+tl.to("#cam",{scale:1,x:0,y:0,duration:.3,ease:"power3.out"},4.08);
+tl.to("#counter",{opacity:0,duration:.15},2.3);
+tl.to("#ink,#plate",{opacity:1,duration:.25,ease:"none"},2.5);
+tl.to("#sw",{opacity:1,duration:.25,ease:"none"},2.5);
+tl.to("#cpHook .mask > span",{yPercent:-110,duration:.18,ease:"power3.in",stagger:.03},2.27);
+tl.from("#s1",{yPercent:110,duration:.45,ease:"expo.out"},2.62);
+tl.from("#s2",{yPercent:110,duration:.35,ease:"expo.out"},3.3);
+tl.from("#s3",{yPercent:110,duration:.35,ease:"expo.out"},3.34);
+tl.set("#jw",{opacity:1,scale:1.06},3.3);
+tl.set("#sw",{opacity:0},3.3);
+tl.to("#jw",{scale:.97,duration:.06,ease:"power2.in"},3.3);
+tl.to("#jw",{scale:1,duration:.25,ease:"power2.out"},3.36);
+tl.to("#cpSeal .mask > span",{yPercent:-110,duration:.18,ease:"power3.in",stagger:.02},4.02);
+/* 사실 두 박자 */
+tl.from("#cpMade .mask > span",{yPercent:110,duration:.32,ease:"expo.out",stagger:.04},4.3);
+tl.to("#cpMade .mask > span",{yPercent:-110,duration:.16,ease:"power3.in",stagger:.02},5.43);
+tl.from("#cpPrint .mask > span",{yPercent:110,duration:.32,ease:"expo.out",stagger:.04},5.64);
+tl.to("#cpPrint .mask > span",{yPercent:-110,duration:.16,ease:"power3.in",stagger:.02},6.72);
+tl.fromTo("#cam",{scale:1,x:0,y:0},{scale:1.03,x:-16,y:-30,duration:2.5,ease:"none",immediateRender:false},4.42);
+/* 7종 그리드: 타일이 위에서 아래로 인쇄되듯 차례로 */
+tl.fromTo("#grid .tile img",{clipPath:"inset(0% 0% 100% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.24,ease:"power2.inOut",stagger:.055},6.9);
+tl.from("#grid .tile i",{opacity:0,duration:.24,ease:"none",stagger:.055},6.9);
+tl.from("#grid .tile b",{y:14,opacity:0,duration:.3,ease:"power3.out",stagger:.055},7.05);
+tl.from("#cpGrid .mask > span",{yPercent:110,duration:.3,ease:"expo.out"},6.9);
+/* 엔드: 와이프가 지나갈 때 이미 완성된 화면 */
+tl.fromTo("#epz",{scale:1},{scale:1.04,duration:5.6,ease:"none"},9.4);
+tl.set("#eseal",{opacity:1,scale:1.5},12.2);
+tl.to("#eseal",{scale:.96,duration:.14,ease:"power2.in"},12.2);
+tl.to("#eseal",{scale:1,duration:.25,ease:"power2.out"},12.34);
+
+window.addEventListener("hf-seek",e=>renderAt(e.detail.time));
+window.__hf=window.__hf||{}; window.__hf.buildReady=window.__hf.buildReady||{};
+window.__hf.buildReady.fonts=Promise.all([document.fonts.load('700 30px PlexK','한국'),document.fonts.load('500 30px PlexK','한국'),document.fonts.load('700 30px PlexL','A'),document.fonts.load('500 26px PlexMono','A'),document.fonts.load('900 60px Archivo','LUFT')]).then(()=>renderAt(0));
+renderAt(0);
+window.__timelines=window.__timelines||{};
+window.__timelines["main"]=tl;
+tl.seek(0);
+})();
+</script>
+</body>
+</html>
