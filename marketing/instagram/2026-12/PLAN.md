@@ -22,7 +22,7 @@
 | 12/28 월 | 캐러셀 (새로 제작) | 1228-carousel/ | 향 투표: 편백 vs 청자 vs 달항아리 |
 | 12/30 수 | 캐러셀 (새로 제작) | 1230-carousel/ | 새해 첫 드라이브 · 1월, 와디즈에서 만나요 (12월 마지막 게시) |
 
-새로 제작하는 캐러셀 스타일: 1080×1350, 기존 1203·1208·1212 장과 같은 톤 — 짙은 편백 초록(#1F3327 계열) 또는 한지 베이지(#F6F1E6) 배경, 얇은 세리프 한글(Noto Serif KR 300~400), 자간 넓은 영문 라벨(Inter 400, letter-spacing .46em), 금색 가는 선(#C9A464), 하단 'LUFT' 얇은 워드마크. 용기 이미지는 저장소 img/scent/jar-pine.webp·jar-yuzu.webp·jar-tea.webp. 굵은 큰 글씨·빨간 도장·이모지 남발 금지.
+새로 제작하는 캐러셀 스타일: 1080×1350, 기존 1203·1208·1212 장과 같은 톤 — 짙은 편백 초록(#1F3327 계열) 또는 한지 베이지(#F6F1E6) 배경, 얇은 세리프 한글(Noto Serif KR 300~400), 자간 넓은 영문 라벨(Inter 400, letter-spacing .46em), 금색 가는 선(#C9A464), 하단 'LUFT' 굵은 고딕 워드마크(원 없음, img/brand/luft-wordmark.svg, IBM Plex Sans KR 700 자간 .04em — 2026-12-12 세준 결정). 용기 이미지는 저장소 img/scent/jar-pine.webp·jar-yuzu.webp·jar-tea.webp. 굵은 큰 글씨·빨간 도장·이모지 남발 금지.
 
 ## 캡션
 
