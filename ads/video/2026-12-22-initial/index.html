@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- LUFT ORIGINAL INITIAL 「그 사람 이니셜로」 9:16 15.0s — 연출아 2026-12-22.
+     훅·결정적 순간 = img/v2 실사풍 목업 템플릿에 스토어 생성기 인쇄면(이니셜만 바꿈)을 합성(src/comp.py, src/plates.py).
+     앱 = 스토어 index.html#p-case-initial 실제 입력 캡처(src/capture.cjs). 엔드 케이스 = 스토어 생성기 svg_mock(H.Y). -->
+<html lang="ko" data-resolution="1080x1920">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"PlexL";src:url("assets/fonts/ibm-plex-sans-kr-latin-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"PlexL";src:url("assets/fonts/ibm-plex-sans-kr-latin-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"PlexK";src:url("assets/fonts/ibm-plex-sans-kr-korean-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"PlexK";src:url("assets/fonts/ibm-plex-sans-kr-korean-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"PlexMono";src:url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500}
+:root{--pink:#EFCFCB;--black:#141210;--paper:#F7F2ED;--cream:#FBF4EA;
+  --f-body:"PlexL","PlexK",sans-serif;--f-mono:"PlexMono","PlexK",monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--pink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--f-body);color:var(--black);background:var(--pink)}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.mono{font-family:var(--f-mono);font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+#grain{z-index:90;opacity:.05;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 훅: 같은 손·같은 케이스, 인쇄면만 바뀜 */
+#hook{z-index:10;background:#1a1512}
+#hcam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:542px 1160px}
+#hcam img{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+.sw{clip-path:inset(0 0 100% 0)}
+.scan{position:absolute;left:200px;top:0;width:660px;height:3px;background:rgba(255,250,244,.85);box-shadow:0 -30px 40px rgba(255,248,240,.35);opacity:0}
+#htxt{z-index:30}
+#htxt .blk{position:absolute;left:64px;top:290px;width:952px;word-break:keep-all}
+#htxt .s{font-size:54px;font-weight:700;letter-spacing:-.03em;line-height:1.2;color:rgba(20,18,16,.82)}
+#htxt .b{font-size:108px;font-weight:700;letter-spacing:-.055em;line-height:1.1;margin-top:4px}
+#htxt .m{margin-top:26px;font-size:36px;color:rgba(20,18,16,.86);opacity:0}
+
+/* 앱 */
+#app{z-index:20;background:var(--pink)}
+#pz{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:190px 1241px}
+#pwrap{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 760px}
+#phone{position:absolute;left:100px;top:470px;width:880px;height:1900px;border-radius:118px;background:#111;box-shadow:0 40px 90px rgba(90,40,30,.28),inset 0 0 0 3px #2a2624}
+#screen{position:absolute;left:20px;top:20px;width:840px;height:1860px;border-radius:100px;overflow:hidden;background:var(--paper)}
+#screen img{position:absolute;left:0;top:0;width:840px;height:1292px;display:block;opacity:0}
+#screen img.on{opacity:1}
+#tap{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:4px solid rgba(20,18,16,.55);background:rgba(20,18,16,.12);opacity:0}
+#acap{position:absolute;left:0;top:280px;width:1080px;text-align:center;opacity:0}
+#acap span{display:inline-block;background:var(--black);color:var(--cream);border-radius:56px;padding:18px 46px;font-size:60px;font-weight:700;letter-spacing:-.045em}
+
+/* 결정적 순간: 리넨 테이블 */
+#flat{z-index:25;background:#d9cdbb;opacity:0}
+#fcam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:413px 450px}
+#fcam img{position:absolute;left:-521px;top:0;width:1920px;height:1920px;display:block}
+#fcap{position:absolute;left:0;top:290px;width:1080px;height:120px}
+#fcap div{position:absolute;left:0;top:0;width:1080px;text-align:center;opacity:0}
+#fcap div span{display:inline-block;background:rgba(251,246,240,.92);border-radius:40px;padding:14px 34px;font-size:38px;font-weight:700;letter-spacing:-.03em}
+
+/* 엔드 */
+#end{z-index:40;background:#F1C7A6;opacity:0}
+#eplate{position:absolute;left:34px;top:414px;width:1012px;height:1012px;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 100%);mask-image:radial-gradient(closest-side,#000 80%,transparent 100%)}
+#eplate img{width:1012px;height:1012px;display:block}
+#ewm{position:absolute;left:375px;top:206px;width:330px;height:97px;overflow:hidden;color:var(--black)}
+#ewm svg{display:block;width:330px;height:97px}
+#ehead{position:absolute;left:0;top:350px;width:1080px;text-align:center;font-size:62px;font-weight:700;letter-spacing:-.045em}
+#ehead em{font-style:normal;position:relative;display:inline-block}
+#ehead em u{position:absolute;left:0;bottom:-6px;width:100%;height:6px;background:var(--black);transform-origin:0 50%}
+#ecase{position:absolute;left:341px;top:478px;width:398px;height:820px}
+#ecase img{width:398px;height:820px;display:block}
+#cta{position:absolute;left:0;top:1385px;width:1080px;display:flex;justify-content:center;opacity:0}
+#cta u{display:flex;align-items:center;gap:22px;text-decoration:none;background:var(--black);color:var(--cream);border-radius:60px;padding:0 16px 0 48px;height:96px;font-size:42px;font-weight:700;letter-spacing:-.03em}
+#cta u i{display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;background:#F1C7A6;color:var(--black);font-style:normal;font-size:36px}
+#disc{position:absolute;left:0;top:1490px;width:1080px;text-align:center;font-size:28px;font-weight:500;color:rgba(20,18,16,.62);opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-motion-blur="off">
+
+  <div id="hook" class="clip full" data-start="0" data-duration="3.1" data-track-index="0" data-track-kind="graphics">
+    <div id="hcam">
+      <img id="h0" src="assets/img/hook-SJ.jpg" alt="">
+      <img id="h1" class="sw" src="assets/img/hook-MK.jpg" alt="">
+      <img id="h2" class="sw" src="assets/img/hook-JW.jpg" alt="">
+      <img id="h3" class="sw" src="assets/img/hook-DA.jpg" alt="">
+      <img id="h4" class="sw" src="assets/img/hook-HY.jpg" alt="">
+      <div class="scan" id="sc"></div>
+    </div>
+  </div>
+  <div id="htxt" class="clip full" data-start="0" data-duration="2.95" data-track-index="1" data-track-kind="graphics">
+    <div class="blk" id="hblk">
+      <div class="s">새해 선물은</div>
+      <div class="b">그 사람 이니셜로.</div>
+      <div class="m mono" id="hm">LUFT ORIGINAL · 이니셜 케이스</div>
+    </div>
+  </div>
+
+  <div id="app" class="clip full" data-start="2.95" data-duration="2.7" data-track-index="2" data-track-kind="graphics">
+    <div id="pz">
+    <div id="pwrap">
+      <div id="phone"><div id="screen">
+        <img id="a0" class="on" src="assets/img/app-0.jpg" alt="">
+        <img id="a1" src="assets/img/app-1.jpg" alt="">
+        <img id="a2" src="assets/img/app-2.jpg" alt="">
+        <img id="a3" src="assets/img/app-3.jpg" alt="">
+      </div></div>
+      <div id="tap"></div>
+    </div>
+    </div>
+    <div id="acap"><span>이니셜만 적으면</span></div>
+  </div>
+
+  <div id="flat" class="clip full" data-start="5.5" data-duration="5.15" data-track-index="3" data-track-kind="graphics">
+    <div id="fcam"><img src="assets/img/flat-HY.jpg" alt=""></div>
+    <div id="fcap"><div id="fc1"><span>주문이 들어오면 국내에서 만들어요</span></div><div id="fc2"><span>결제 후 보통 2~4 영업일 · 무료배송</span></div></div>
+  </div>
+
+  <div id="end" class="clip full" data-start="10.5" data-duration="4.5" data-track-index="4" data-track-kind="graphics">
+    <div id="ewm"><svg id="ewsv" viewBox="77 -698 2409 710"><g transform="scale(1,-1)" fill="currentColor"><path transform="translate(0.0,0)" d="M77 0V698H229V135H495V0Z"/><path transform="translate(570.0,0)" d="M221 698V270Q221 196 250.0 159.5Q279 123 347 123Q415 123 444.0 159.5Q473 196 473 270V698H621V286Q621 209 606.5 152.5Q592 96 559.0 59.5Q526 23 474.0 5.5Q422 -12 347 -12Q272 -12 220.0 5.5Q168 23 135.0 59.5Q102 96 87.5 152.5Q73 209 73 286V698Z"/><path transform="translate(1304.0,0)" d="M77 0V698H540V563H229V420H494V286H229V0Z"/><path transform="translate(1929.0,0)" d="M368 563V0H216V563H27V698H557V563Z"/></g></svg></div>
+    <div id="ehead">그 사람 이니셜로, <em>한 개만.<u id="eu"></u></em></div>
+    <div id="eplate"><img src="assets/img/end-front.jpg" alt=""></div>
+    <div id="cta"><u id="ctab">이니셜 넣고 만들기 <i>→</i></u></div>
+    <div id="disc">목업 이미지예요. 실제 제품과 조금 다를 수 있어요</div>
+  </div>
+
+  <div id="grain" class="full"></div>
+  <audio id="mix" src="assets/audio/initial-mix.wav" data-start="0" data-duration="15" data-track-index="9"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+gsap.set("#eu",{scaleX:0});
+// 훅 카메라: 0–2.7 연속 풀백→푸시 (정지 없음)
+tl.fromTo("#hcam",{scale:1.04},{scale:1.0,duration:1.4,ease:"sine.out"},0);
+tl.to("#hcam",{scale:1.06,duration:1.3,ease:"sine.inOut"},1.4);
+// 이니셜 교체: 인쇄 스캔(위→아래 0.1초) + 빛 선
+[["#h1",.2],["#h2",.55],["#h3",.9],["#h4",1.2]].forEach(([id,t])=>{
+  tl.to(id,{clipPath:"inset(0 0 0% 0)",duration:.1,ease:"none"},t);
+  tl.fromTo("#sc",{y:640,opacity:.95},{y:1880,duration:.1,ease:"none",immediateRender:false},t);
+  tl.to("#sc",{opacity:0,duration:.06},t+.1);
+});
+tl.fromTo("#hm",{opacity:0,y:8},{opacity:1,y:0,duration:.3,ease:"power2.out"},1.5);
+// 푸시스루: 'H' 왼쪽 기둥(542,1160)으로
+tl.to("#hblk",{opacity:0,y:-12,duration:.15,ease:"power3.in"},2.7);
+tl.to("#hcam",{scale:9,duration:.3,ease:"power2.in"},2.7);
+tl.fromTo("#hcam",{filter:"blur(0px)"},{filter:"blur(14px)",duration:.25,ease:"power2.in",immediateRender:false},2.75);
+// 앱
+tl.fromTo("#pwrap",{scale:1.12,opacity:0},{scale:1.0,opacity:1,duration:.3,ease:"expo.out"},2.95);
+tl.to("#pwrap",{scale:1.28,duration:2.2,ease:"sine.inOut"},3.25);
+tl.fromTo("#acap",{opacity:0,y:10},{opacity:1,y:0,duration:.3,ease:"power2.out"},3.05);
+// 탭 → 포커스 → H → HY (입력칸 가운데: 화면 x 540, y 968 / 글자 위치 x≈190)
+tl.set("#tap",{x:330,y:1136},3.55);
+tl.fromTo("#tap",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.12,ease:"power2.out"},3.55);
+tl.to("#tap",{opacity:0,scale:1.4,duration:.25,ease:"power1.out"},3.7);
+tl.set("#a0",{opacity:0},3.62); tl.set("#a1",{opacity:1},3.62);
+tl.set("#a1",{opacity:0},3.87); tl.set("#a2",{opacity:1},3.87);
+tl.set("#a2",{opacity:0},4.17); tl.set("#a3",{opacity:1},4.17);
+// 매치 디졸브: 입력칸 HY → 케이스 MADE FOR H.Y.
+tl.to("#acap",{opacity:0,duration:.12},5.2);
+tl.to("#pz",{scale:1.9,duration:.3,ease:"power2.in"},5.25);
+tl.to("#flat",{opacity:1,duration:.12,ease:"power1.inOut"},5.5);
+// 결정적 순간: 'MADE FOR H.Y.' 1.8배에서 한 컷 풀백 → 느린 재접근
+tl.fromTo("#fcam",{scale:1.8},{scale:1.72,duration:.7,ease:"none"},5.5);
+tl.to("#fcam",{scale:1.0,duration:2.4,ease:"power2.inOut"},6.2);
+tl.to("#fcam",{scale:1.07,duration:1.9,ease:"sine.inOut"},8.6);
+tl.fromTo("#fc1",{opacity:0,y:10},{opacity:1,y:0,duration:.3,ease:"power2.out"},6.3);
+tl.set("#fc1",{opacity:0},7.9); tl.set("#fc2",{opacity:1},7.9);
+tl.fromTo("#fc2",{y:10},{y:0,duration:.25,ease:"power2.out"},7.9);
+// 엔드(피치)
+tl.to("#end",{opacity:1,duration:.15,ease:"power1.inOut"},10.5);
+tl.fromTo("#eplate",{y:28,scale:1.03},{y:0,scale:1,duration:.6,ease:"expo.out"},10.5);
+tl.fromTo("#ewsv",{yPercent:105},{yPercent:0,duration:.3,ease:"expo.out"},10.52);
+tl.fromTo("#ehead",{opacity:0,y:10},{opacity:1,y:0,duration:.22,ease:"power2.out"},10.56);
+tl.set("#cta",{opacity:1},10.6); tl.fromTo("#cta",{y:24},{y:0,duration:.35,ease:"expo.out"},10.6);
+tl.fromTo("#disc",{opacity:0},{opacity:1,duration:.2},10.65);
+tl.to("#ctab",{scale:.95,duration:.08,ease:"power2.in"},11.8);
+tl.to("#ctab",{scale:1,duration:.22,ease:"power2.out"},11.88);
+tl.to("#eu",{scaleX:1,duration:.45,ease:"power2.out"},12.65);
+tl.to("#ctab",{scale:1.04,duration:.25,ease:"power2.out"},13.4); tl.to("#ctab",{scale:1,duration:.35,ease:"power2.inOut"},13.65);
+tl.to("#ctab i",{x:8,duration:.18,ease:"power2.out"},14.25); tl.to("#ctab i",{x:0,duration:.3,ease:"power2.inOut"},14.43);
+tl.set({},{},15);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
