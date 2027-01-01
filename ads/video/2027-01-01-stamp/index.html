@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- LUFT ORIGINAL STAMP 「여권 말고, 폰에」 9:16 15.0s — 연출아 2027-01-01.
+     손·테이블·정면 컷 = img/v2 실사풍 목업 템플릿에 스토어 생성기 인쇄면(art_stamp, 도시만 바꿈)을 프로스트 바탕으로 합성(src/prints.py → frost.py → comp.py → plates.py).
+     도장 스프라이트 = '찍히기 전/후' 두 합성의 차이(stamps.json 좌표). 앱 = 스토어 index.html#p-case-stamp 실제 입력 캡처(src/capture.cjs). -->
+<html lang="ko" data-resolution="1080x1920">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"PlexL";src:url("assets/fonts/ibm-plex-sans-kr-latin-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"PlexL";src:url("assets/fonts/ibm-plex-sans-kr-latin-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"PlexK";src:url("assets/fonts/ibm-plex-sans-kr-korean-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"PlexK";src:url("assets/fonts/ibm-plex-sans-kr-korean-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"PlexMono";src:url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500}
+:root{--peach:#F1C7A6;--black:#141210;--paper:#EFE6DA;--cream:#FBF4EA;
+  --f-body:"PlexL","PlexK",sans-serif;--f-mono:"PlexMono","PlexK",monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--peach)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--f-body);color:var(--black);background:var(--peach)}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.mono{font-family:var(--f-mono);font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+#grain{z-index:90;opacity:.05;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 도장: 그림자(화면 밖 도장이 내려옴) → 잉크(스프라이트) + 번짐 */
+.st{position:absolute;opacity:0;transform-origin:50% 50%}
+.st img{width:100%;height:100%;display:block}
+.bl{position:absolute;opacity:0;filter:blur(7px);transform-origin:50% 50%}
+.bl img{width:100%;height:100%;display:block}
+.sh{position:absolute;opacity:0;border-radius:26px;background:radial-gradient(closest-side,rgba(38,28,22,.5),rgba(38,28,22,.3) 70%,rgba(38,28,22,0) 100%);transform-origin:50% 50%}
+.sh.c{border-radius:50%}
+
+/* 훅 + 증거(같은 손) */
+#hook{z-index:10;background:#e9c3a6}
+#hcam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:636px 1319px}
+#hcam > img{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#fill{position:absolute;left:636px;top:1319px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:var(--paper)}
+#htxt{z-index:30}
+#htxt .blk{position:absolute;left:64px;top:270px;width:952px;word-break:keep-all}
+#htxt .s{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1.2;color:rgba(20,18,16,.8)}
+#htxt .b{font-size:120px;font-weight:700;letter-spacing:-.055em;line-height:1.08;margin-top:6px}
+#htxt .m{margin-top:22px;font-size:29px;color:rgba(20,18,16,.78)}
+
+#proof{z-index:22;background:#e9c3a6;opacity:0}
+#pcam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:478px 1174px}
+#pcam img{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;opacity:0}
+#pcam img.on{opacity:1}
+#ptxt .b2{font-size:88px;font-weight:700;letter-spacing:-.05em;line-height:1.08;position:absolute;left:0;top:0;opacity:0}
+#ptxt{position:absolute;left:64px;top:262px;width:952px;word-break:keep-all}
+#ptxt .b{font-size:96px;font-weight:700;letter-spacing:-.05em;line-height:1.1}
+#ptxt .p{position:absolute;left:0;top:206px;display:inline-block;background:var(--black);color:var(--cream);border-radius:40px;padding:12px 30px;font-size:38px;font-weight:700;letter-spacing:-.03em;opacity:0}
+
+/* 앱 */
+#app{z-index:20;background:var(--paper)}
+#pz{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:123px 840px}
+#pwrap{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 2863px}
+#phone{position:absolute;left:100px;top:470px;width:880px;height:1900px;border-radius:118px;background:#111;box-shadow:0 40px 90px rgba(90,60,30,.22),inset 0 0 0 3px #2a2624}
+#screen{position:absolute;left:20px;top:20px;width:840px;height:1860px;border-radius:100px;overflow:hidden;background:#F6F1EB}
+#screen img{position:absolute;left:0;top:0;width:840px;height:1818px;display:block;opacity:0}
+#screen img.on{opacity:1}
+#uline{position:absolute;left:71px;top:1284px;width:640px;height:4px;background:var(--black);transform-origin:0 50%}
+#tap{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:4px solid rgba(20,18,16,.55);background:rgba(20,18,16,.12);opacity:0}
+#asrc{position:absolute;left:0;top:262px;width:1080px;text-align:center;font-size:24px;color:rgba(20,18,16,.6);opacity:0}
+#acap{position:absolute;left:0;top:306px;width:1080px;text-align:center;opacity:0}
+#acap span{display:inline-block;background:var(--black);color:var(--cream);border-radius:56px;padding:16px 44px;font-size:62px;font-weight:700;letter-spacing:-.045em}
+
+/* 결정적 순간: 리넨 테이블 */
+#flat{z-index:25;background:#d9cdbb;opacity:0}
+#fcam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:460px 1084px}
+#fcam > img{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#fcap{position:absolute;left:0;top:290px;width:1080px;text-align:center;opacity:0}
+#fcap span{display:inline-block;background:var(--black);color:var(--cream);border-radius:40px;padding:12px 32px;font-size:40px;font-weight:700;letter-spacing:-.03em}
+
+/* 엔드 */
+#end{z-index:40;background:var(--peach);opacity:0}
+#eplate{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1010px}
+#eplate img{width:1080px;height:1920px;display:block}
+#ewm{position:absolute;left:370px;top:272px;width:340px;height:100px;overflow:hidden;color:var(--black)}
+#ewm svg{display:block;width:340px;height:100px}
+#elab{position:absolute;left:0;top:390px;width:1080px;text-align:center;font-size:52px;font-weight:700;letter-spacing:-.045em;opacity:0}
+#ehead{position:absolute;left:0;top:428px;width:1080px;text-align:center;font-size:84px;font-weight:700;letter-spacing:-.05em;line-height:1.14;word-break:keep-all}
+#ehead em{font-style:normal;position:relative;display:inline-block}
+#ehead em u{position:absolute;left:0;bottom:-2px;width:100%;height:7px;background:var(--black);transform-origin:0 50%}
+#cta{position:absolute;left:0;top:1398px;width:1080px;display:flex;justify-content:center;opacity:0}
+#cta u{display:flex;align-items:center;gap:22px;text-decoration:none;background:var(--black);color:var(--cream);border-radius:60px;padding:0 16px 0 48px;height:96px;font-size:42px;font-weight:700;letter-spacing:-.03em}
+#cta u i{display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;background:var(--peach);color:var(--black);font-style:normal;font-size:36px}
+#disc{position:absolute;left:0;top:1504px;width:1080px;text-align:center;font-size:26px;font-weight:500;color:rgba(20,18,16,.62);opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-motion-blur="off">
+
+  <div id="hook" class="clip full" data-start="0" data-duration="1.8" data-track-index="0" data-track-kind="graphics">
+    <div id="hcam">
+      <img src="assets/img/hook-DEF_A.jpg" alt="">
+      <!-- LISBON: stamps.json lisbon (318,1060,319×227) -->
+      <div class="sh" id="sh1" style="left:381px;top:1122px;width:193px;height:103px;transform:rotate(5deg)"></div>
+      <div class="st" id="st1" style="left:318px;top:1060px;width:319px;height:227px"><img src="assets/img/stamp-lisbon.png" alt=""></div>
+      <!-- KYOTO: stamps.json kyoto (525,1208,221×222) -->
+      <div class="sh c" id="sh2" style="left:574px;top:1257px;width:124px;height:124px"></div>
+      <div class="st" id="st2" style="left:525px;top:1208px;width:221px;height:222px"><img src="assets/img/stamp-kyoto.png" alt=""></div>
+      <div id="fill"></div>
+    </div>
+  </div>
+  <div id="htxt" class="clip full" data-start="0" data-duration="1.6" data-track-index="1" data-track-kind="graphics">
+    <div class="blk" id="hblk">
+      <div class="s">다녀온 도시, 올해 갈 도시.</div>
+      <div class="b">여권 말고, 폰에.</div>
+      <div class="m mono">LUFT ORIGINAL · STAMP 맥세이프 케이스</div>
+    </div>
+  </div>
+
+  <div id="app" class="clip full" data-start="1.6" data-duration="3.3" data-track-index="2" data-track-kind="graphics">
+    <div id="pz">
+    <div id="pwrap">
+      <div id="phone"><div id="screen">
+        <img id="a0" class="on" src="assets/img/app-0.jpg" alt="">
+        <img id="a1" src="assets/img/app-1.jpg" alt="">
+        <img id="a2" src="assets/img/app-2.jpg" alt="">
+        <img id="a3" src="assets/img/app-3.jpg" alt="">
+        <img id="a4" src="assets/img/app-4.jpg" alt="">
+        <img id="a5" src="assets/img/app-5.jpg" alt="">
+        <img id="a6" src="assets/img/app-6.jpg" alt="">
+        <img id="a7" src="assets/img/app-7.jpg" alt="">
+        <img id="a8" src="assets/img/app-8.jpg" alt="">
+        <img id="a9" src="assets/img/app-9.jpg" alt="">
+        <img id="a10" src="assets/img/app-10.jpg" alt="">
+        <div id="uline"></div>
+      </div></div>
+      <div id="tap"></div>
+    </div>
+    </div>
+    <div id="asrc" class="mono">LUFT 스토어 · STAMP 주문 화면</div>
+    <div id="acap"><span>도시 세 곳만 적으면</span></div>
+  </div>
+
+  <div id="flat" class="clip full" data-start="4.6" data-duration="2.8" data-track-index="3" data-track-kind="graphics">
+    <div id="fcam">
+      <img src="assets/img/flat-BPT_A.jpg" alt="">
+      <!-- PARIS: stamps.json paris (289,946.5,341.5×275) -->
+      <div class="sh" id="sh3" style="left:357px;top:1016px;width:206px;height:136px;transform:rotate(12deg)"></div>
+      <div class="st" id="st3" style="left:289px;top:946px;width:342px;height:275px"><img src="assets/img/stamp-paris.png" alt=""></div>
+    </div>
+    <div id="fcap"><span>도시 3곳 각인 · 국내 주문 제작</span></div>
+  </div>
+
+  <div id="proof" class="clip full" data-start="7.2" data-duration="4.2" data-track-index="4" data-track-kind="graphics">
+    <div id="pcam"><img id="p0" class="on" src="assets/img/hook-BPT.jpg" alt=""><img id="p1" src="assets/img/hook-R1.jpg" alt=""><img id="p2" src="assets/img/hook-R2.jpg" alt=""><img id="p3" src="assets/img/hook-R3.jpg" alt=""><img id="p4" src="assets/img/hook-R4.jpg" alt=""></div>
+    <div id="ptxt"><div class="b" id="pb">내가 적은 도시 그대로.</div><div class="b2" id="pb2">올해 갈 도시,<br>먼저 찍어 두기.</div><div class="p" id="pp">결제 후 보통 2~4 영업일 · 맥세이프</div></div>
+  </div>
+
+  <div id="end" class="clip full" data-start="11.4" data-duration="3.6" data-track-index="5" data-track-kind="graphics">
+    <div id="eplate"><img src="assets/img/end-case.jpg" alt=""></div>
+    <div id="ewm"><svg id="ewsv" viewBox="77 -698 2409 710"><g transform="scale(1,-1)" fill="currentColor"><path transform="translate(0.0,0)" d="M77 0V698H229V135H495V0Z"/><path transform="translate(570.0,0)" d="M221 698V270Q221 196 250.0 159.5Q279 123 347 123Q415 123 444.0 159.5Q473 196 473 270V698H621V286Q621 209 606.5 152.5Q592 96 559.0 59.5Q526 23 474.0 5.5Q422 -12 347 -12Q272 -12 220.0 5.5Q168 23 135.0 59.5Q102 96 87.5 152.5Q73 209 73 286V698Z"/><path transform="translate(1304.0,0)" d="M77 0V698H540V563H229V420H494V286H229V0Z"/><path transform="translate(1929.0,0)" d="M368 563V0H216V563H27V698H557V563Z"/></g></svg></div>
+    <div id="elab">올해 갈 도시, 먼저 찍어 두기.</div>
+    <div id="cta"><u id="ctab">도시 넣고 STAMP 만들기 <i>→</i></u></div>
+    <div id="disc">합성 이미지예요. 실제 제품과 조금 다를 수 있어요</div>
+  </div>
+
+  <div id="grain" class="full"></div>
+  <audio id="mix" src="assets/audio/stamp-mix.wav" data-start="0" data-duration="15" data-track-index="9"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+gsap.set("#uline",{scaleX:0}); gsap.set("#fill",{scale:0});
+// 도장 한 번: 그림자(t0부터 수축·진해짐) → t 찍힘(잉크 즉시, 눌림) — 글로우 없음
+function stamp(n,t0,t,rot){
+  tl.fromTo("#sh"+n,{opacity:0,scale:1.3,rotation:rot},{opacity:.6,scale:.98,rotation:rot,duration:t-t0,ease:"power3.in",immediateRender:false},t0);
+  tl.set("#sh"+n,{opacity:0},t);
+  tl.set("#st"+n,{opacity:1,scale:.972},t);
+  tl.to("#st"+n,{scale:1,duration:.16,ease:"power2.out"},t+.04);
+}
+// 훅: 카메라 1.04→1.0 연속 풀백
+tl.fromTo("#hcam",{scale:1.04},{scale:1.0,duration:1.35,ease:"sine.out"},0);
+stamp(1,.04,.2,5);
+stamp(2,.52,.66,0);
+tl.fromTo("#hcam",{scale:1.037},{scale:1.03,duration:.05,yoyo:true,repeat:1,ease:"power2.out",immediateRender:false},.2);
+tl.fromTo("#hcam",{y:0},{y:4,duration:.04,yoyo:true,repeat:1,ease:"none",immediateRender:false},.2);
+tl.fromTo("#hcam",{x:0},{x:-3,duration:.04,yoyo:true,repeat:1,ease:"none",immediateRender:false},.66);
+// 푸시스루: KYOTO 원 안 → 베이지 종이
+tl.to("#hblk",{opacity:0,y:-12,duration:.12,ease:"power3.in"},1.33);
+tl.to("#hcam",{scale:6,duration:.3,ease:"power2.in"},1.35);
+tl.fromTo("#hcam",{filter:"blur(0px)"},{filter:"blur(12px)",duration:.25,ease:"power2.in",immediateRender:false},1.4);
+tl.to("#fill",{scale:2.4,duration:.16,ease:"power2.in"},1.46);
+// 앱: 1.6 착지(이미 입력칸 쪽으로 들어간 배율), 연속 푸시
+tl.fromTo("#pwrap",{scale:1.34,opacity:0},{scale:1.26,opacity:1,duration:.2,ease:"expo.out"},1.6);
+tl.to("#pwrap",{scale:1.34,duration:1.45,ease:"power2.inOut"},1.8);
+tl.to("#pwrap",{scale:1.38,duration:1.15,ease:"sine.inOut"},3.25);
+tl.fromTo("#acap",{opacity:0,y:10},{opacity:1,y:0,duration:.25,ease:"power2.out"},1.65);
+tl.fromTo("#asrc",{opacity:0},{opacity:1,duration:.2},1.7); tl.to("#asrc",{opacity:0,duration:.1},4.32);
+function tap(x,y,t){tl.set("#tap",{x:x,y:y},t);tl.fromTo("#tap",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.1,ease:"power2.out",immediateRender:false},t);tl.to("#tap",{opacity:0,scale:1.4,duration:.2,ease:"power1.out"},t+.12);}
+// 입력칸 중심(화면 좌표, 푸시 전): c1 (760,1191) c2 (760,1398) c3 (760,1607) — capture.cjs 로그 cu-c1 top 300 css 기준
+tap(760,1191,1.82); tap(760,1398,2.52); tap(760,1607,3.12);
+[[1,1.87],[2,2.05],[3,2.3],[4,2.57],[5,2.7],[6,2.95],[7,3.17],[8,3.3],[9,3.45]].forEach(([i,t])=>{tl.set("#a"+(i-1),{opacity:0},t);tl.set("#a"+i,{opacity:1},t);});
+tl.set("#a9",{opacity:0},3.6); tl.set("#a10",{opacity:1},3.6);
+tl.to("#uline",{scaleX:1,duration:.35,ease:"power2.out"},3.65);
+// 펀치인: PARIS 입력칸 가운데 → 화면 가운데
+tl.to("#acap",{opacity:0,duration:.1},4.32);
+tl.to("#pz",{scale:1.9,x:417,y:120,duration:.3,ease:"power2.in"},4.42);   // 글자 PARIS 중심(화면 123,840)을 가운데로
+tl.to("#flat",{opacity:1,duration:.12,ease:"power1.inOut"},4.66);
+// 결정적 순간: PARIS 매크로 2.5배(화면 가운데) → 찍힘 → 0.5초 멈춤 → 한 컷 풀백
+tl.fromTo("#fcam",{scale:2.1,x:80,y:-124},{scale:2.07,x:80,y:-124,duration:.9,ease:"none"},4.66);
+stamp(3,4.72,4.92,12);
+tl.fromTo("#flat",{y:0},{y:4,duration:.04,yoyo:true,repeat:1,ease:"none",immediateRender:false},4.92);
+tl.to("#fcam",{scale:1.0,x:0,y:0,duration:1.5,ease:"quart.out"},5.5);
+tl.to("#fcam",{scale:1.03,duration:.5,ease:"sine.inOut"},7.0);
+tl.fromTo("#fcap",{opacity:0,y:10},{opacity:1,y:0,duration:.25,ease:"power2.out"},6.35);
+tl.to("#fcap",{opacity:0,duration:.1},7.1);
+// 증거: 0프레임과 같은 손, 방금 적은 도시
+tl.to("#proof",{opacity:1,duration:.18,ease:"power1.inOut"},7.2);
+tl.fromTo("#pcam",{scale:1.0},{scale:1.065,duration:1.3,ease:"sine.out"},7.2);
+tl.fromTo("#pb",{opacity:0,y:10},{opacity:1,y:0,duration:.25,ease:"power2.out"},7.4);
+// 릴레이: 다른 도시 조합이 박자마다 찍힘(케이스 눌림 + 도장 소리)
+tl.to("#pb",{opacity:0,duration:.04},8.38);
+tl.fromTo("#pb2",{opacity:0,y:6},{opacity:1,y:0,duration:.06,ease:"power2.out",immediateRender:false},8.4);
+[[1,8.4],[2,9.05],[3,9.65],[4,10.25]].forEach(([i,t])=>{tl.set("#p"+(i-1),{opacity:0},t);tl.set("#p"+i,{opacity:1},t);
+  tl.fromTo("#pcam",{scale:1.065},{scale:1.08,duration:.18,ease:"power2.out",immediateRender:false},t);});
+tl.to("#pcam",{scale:1.14,duration:1.15,ease:"sine.inOut"},10.25);
+tl.fromTo("#pp",{opacity:0,y:10},{opacity:1,y:0,duration:.25,ease:"power2.out",immediateRender:false},8.8);
+// 엔드(피치): 11.4 하드컷
+tl.set("#end",{opacity:1},11.4);
+tl.fromTo("#eplate",{y:22,scale:1.025},{y:0,scale:1,duration:.55,ease:"expo.out"},11.4);
+tl.to("#eplate",{scale:1.02,duration:3.0,ease:"sine.inOut"},11.95);
+// 워드마크는 하드컷 순간부터 완성(12/29 교훈)
+tl.fromTo("#elab",{opacity:0,y:8},{opacity:1,y:0,duration:.25,ease:"power2.out"},11.6);
+tl.set("#cta",{opacity:1},11.75); tl.fromTo("#cta",{y:24},{y:0,duration:.35,ease:"expo.out"},11.75);
+tl.fromTo("#disc",{opacity:0},{opacity:1,duration:.2},11.85);
+tl.to("#ctab",{scale:.95,duration:.08,ease:"power2.in"},12.7);
+tl.to("#ctab",{scale:1,duration:.22,ease:"power2.out"},12.78);
+[13.45,14.25].forEach(t=>{tl.to("#ctab i",{x:8,duration:.18,ease:"power2.out"},t); tl.to("#ctab i",{x:0,duration:.3,ease:"power2.inOut"},t+.18);});
+tl.set({},{},15);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
